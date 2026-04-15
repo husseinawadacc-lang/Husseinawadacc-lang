@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "kx514RAP6bPUaw9Q-Ep54"
+uri = "file://artifacts/borsa-shamaa/assets/images/icon.png"
+type = "image"
+title = "borsa shamaa app icon"
+
+[[generated]]
+id = "9MUzCm0Qzp6t3ypI8o1_A"
+uri = "file://artifacts/borsa-shamaa/assets/images/splash.png"
+type = "image"
+title = "borsa shamaa splash"
