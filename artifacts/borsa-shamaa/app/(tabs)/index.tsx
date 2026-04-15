@@ -13,7 +13,6 @@ import { useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import colors from "@/constants/colors";
-import { SECTORS } from "@/constants/stocks";
 import { useStockData, useWatchlist } from "@/hooks/useStockData";
 import { StockCard } from "@/components/StockCard";
 import { MarketHeader } from "@/components/MarketHeader";
@@ -21,10 +20,15 @@ import { MarketHeader } from "@/components/MarketHeader";
 export default function HomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { stocks, loading, refreshing, refresh, lastUpdate } = useStockData();
+  const { stocks, loading, refreshing, refresh, lastUpdate, dataSource } = useStockData();
   const { toggle, isWatched } = useWatchlist();
   const [search, setSearch] = useState("");
   const [selectedSector, setSelectedSector] = useState("الكل");
+
+  const sectors = useMemo(() => {
+    const set = new Set(stocks.map((s) => s.sectorAr).filter(Boolean));
+    return ["الكل", ...Array.from(set).sort()];
+  }, [stocks]);
 
   const filtered = useMemo(() => {
     let list = stocks;
@@ -55,6 +59,7 @@ export default function HomeScreen() {
         egx30Change={egx30Change}
         lastUpdate={lastUpdate}
         stockCount={stocks.length}
+        dataSource={dataSource}
       />
 
       <View style={styles.searchRow}>
@@ -81,7 +86,7 @@ export default function HomeScreen() {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.sectorRow}
       >
-        {SECTORS.map((sector) => (
+        {sectors.map((sector) => (
           <TouchableOpacity
             key={sector}
             style={[

@@ -8,6 +8,7 @@ interface MarketHeaderProps {
   egx30Change?: number;
   lastUpdate?: string;
   stockCount?: number;
+  dataSource?: "live" | "cache" | "offline";
 }
 
 export function MarketHeader({
@@ -15,6 +16,7 @@ export function MarketHeader({
   egx30Change = 1.23,
   lastUpdate = "",
   stockCount = 0,
+  dataSource = "offline",
 }: MarketHeaderProps) {
   const insets = useSafeAreaInsets();
   const isUp = egx30Change > 0;
@@ -30,9 +32,11 @@ export function MarketHeader({
         </View>
         <View style={styles.updateInfo}>
           {lastUpdate ? (
-            <Text style={styles.updateText}>آخر تحديث {lastUpdate}</Text>
+            <Text style={styles.updateText}>
+              {dataSource === "live" ? "مباشر" : dataSource === "cache" ? "مؤقت" : "غير متصل"} · {lastUpdate}
+            </Text>
           ) : null}
-          <View style={styles.liveDot} />
+          <View style={[styles.liveDot, { backgroundColor: dataSource === "live" ? colors.light.buy : dataSource === "cache" ? colors.light.gold : colors.light.mutedForeground }]} />
         </View>
       </View>
 
