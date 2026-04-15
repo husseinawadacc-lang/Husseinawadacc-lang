@@ -24,6 +24,10 @@ function NativeTabLayout() {
         <Icon sf={{ default: "lightbulb", selected: "lightbulb.fill" }} />
         <Label>التوصيات</Label>
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="assistant">
+        <Icon sf={{ default: "message.circle", selected: "message.circle.fill" }} />
+        <Label>شيماء AI</Label>
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }
@@ -99,6 +103,18 @@ function ClassicTabLayout() {
               <SymbolView name="lightbulb" tintColor={color} size={24} />
             ) : (
               <Feather name="trending-up" size={22} color={color} />
+            ),
+        }}
+      />
+      <Tabs.Screen
+        name="assistant"
+        options={{
+          title: "شيماء AI",
+          tabBarIcon: ({ color }) =>
+            isIOS ? (
+              <SymbolView name="message.circle" tintColor={color} size={24} />
+            ) : (
+              <Feather name="message-circle" size={22} color={color} />
             ),
         }}
       />
